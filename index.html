@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENSTA Founders Club — 5 mai 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1d3a;
+    --navy-light: #132d54;
+    --blue: #2563eb;
+    --blue-bright: #3b82f6;
+    --cyan: #47b8b8;
+    --grey: #94a3b8;
+    --grey-light: #cbd5e1;
+    --cream: #f8f6f1;
+    --white: #ffffff;
+    --text-dark: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --border: #d4cdc0;
+    --radius: 8px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+  .logo-mark { display: inline-block; margin-bottom: 32px; }
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -300px;
+    right: -200px;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(37,99,235,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 60px;
+    right: 60px;
+    height: 1px;
+    background: var(--border);
+  }
+  .hero-overline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 24px;
+    font-weight: 500;
+    animation: fadeInUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 7vw, 100px);
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    color: var(--navy);
+    margin-bottom: 28px;
+    animation: fadeInUp 0.8s ease 0.1s both;
+  }
+  .hero-title em { font-style: italic; color: var(--blue); }
+  .hero-subtitle {
+    font-size: clamp(16px, 1.8vw, 20px);
+    color: var(--text-body);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.3s both;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .meta-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .meta-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--navy);
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  section { padding: 100px 60px; }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    color: var(--navy);
+    margin-bottom: 56px;
+    max-width: 600px;
+  }
+  .section-title em { font-style: italic; color: var(--blue); }
+  .dark-section {
+    background: var(--navy);
+    color: var(--white);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .dark-section .section-label { color: var(--cyan); }
+  .dark-section .section-title { color: var(--white); }
+  .dark-section .section-title em { color: var(--cyan); }
+  .teaser-block { max-width: 560px; }
+  .teaser-text {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--grey-light);
+    margin-bottom: 40px;
+  }
+  .dark-section .teaser-text { color: var(--grey); }
+  .teaser-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .teaser-detail {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 16px;
+    color: var(--white);
+    font-weight: 500;
+  }
+  .teaser-icon {
+    color: var(--cyan);
+    font-size: 8px;
+  }
+  .teaser-hint {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--grey);
+    opacity: 0.6;
+    font-style: italic;
+  }
+  .expect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    max-width: 1100px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .expect-card {
+    background: var(--cream);
+    padding: 40px;
+    transition: background 0.3s ease;
+  }
+  .expect-card:hover { background: var(--white); }
+  .expect-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--blue);
+    opacity: 0.25;
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+  .expect-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .expect-card p { color: var(--text-body); font-size: 14px; line-height: 1.7; }
+  .who-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 48px;
+    max-width: 800px;
+  }
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 5vw, 56px);
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .stat-label { font-size: 15px; color: var(--grey); margin-top: 8px; line-height: 1.6; }
+  .venue-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1000px;
+    align-items: start;
+  }
+  .venue-desc { font-size: 17px; line-height: 1.7; color: var(--text-body); margin-bottom: 40px; }
+  .venue-details { display: flex; flex-direction: column; gap: 20px; }
+  .venue-detail { display: flex; flex-direction: column; gap: 4px; }
+  .venue-detail-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 500;
+  }
+  .venue-detail-value { font-size: 16px; color: var(--navy); font-weight: 600; }
+  .venue-map iframe {
+    width: 100%;
+    height: 300px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .cta-section {
+    text-align: center;
+    padding: 100px 60px;
+    background: var(--navy);
+    position: relative;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(71,184,184,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+  .cta-title em { font-style: italic; color: var(--cyan); }
+  .cta-subtitle {
+    color: var(--grey);
+    font-size: 17px;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+  footer {
+    text-align: center;
+    padding: 32px 60px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    letter-spacing: 1px;
+  }
+  @media (max-width: 768px) {
+    .hero { padding: 60px 28px; }
+    .hero::after { left: 28px; right: 28px; }
+    section { padding: 64px 28px; }
+    .hero-meta { gap: 28px; }
+    .venue-layout { grid-template-columns: 1fr; gap: 30px; }
+    .cta-section { padding: 80px 28px; }
+    footer { padding: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="logo-mark">
+    <svg width="48" height="56" viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 4C18 4 6 20 6 36C6 44 10 50 18 52" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+      <path d="M18 4C18 4 38 18 38 36C38 44 30 52 18 52" fill="#2563eb" opacity="0.85"/>
+      <path d="M18 4C18 4 28 16 30 32C31 40 26 48 18 52" fill="#3b82f6" opacity="0.6"/>
+      <line x1="18" y1="4" x2="18" y2="52" stroke="#0b1d3a" stroke-width="1.5"/>
+      <line x1="4" y1="42" x2="40" y2="42" stroke="#94a3b8" stroke-width="1" opacity="0.5"/>
+    </svg>
+  </div>
+  <span class="hero-overline">Sur invitation · 5 mai 2026</span>
+  <h1 class="hero-title">ENSTA<br>Founders <em>Club</em></h1>
+  <p class="hero-subtitle">Soirée privée. Alumni entrepreneurs ENSTA Paris. Places limitées.</p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-label">Date</span>
+      <span class="meta-value">5 mai 2026</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Horaire</span>
+      <span class="meta-value">19h → 22h</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Lieu</span>
+      <span class="meta-value">Le Décor à l'Envers</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Métro</span>
+      <span class="meta-value">Robespierre (L9)</span>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section">
+  <div class="section-label">Programme</div>
+  <h2 class="section-title">Trois heures.<br>Une <em>soirée.</em></h2>
+  <div class="teaser-block">
+    <p class="teaser-text">Ouverture des portes à 19h. Venez comme vous êtes, prenez un verre. Le reste, on vous le dira sur place.</p>
+    <p class="teaser-hint">Programme complet à venir.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">À quoi s'attendre</div>
+  <h2 class="section-title">Pas un énième event <em>networking.</em></h2>
+  <div class="expect-grid">
+    <div class="expect-card">
+      <div class="expect-number">01</div>
+      <h3>Des builders, pas des spectateurs</h3>
+      <p>Tout le monde dans la salle est entrepreneur. Pas de recruteurs, pas de small talk corporate. Juste des gens qui construisent.</p>
+    </div>
+    <div class="expect-card">
+      <div class="expect-number">02</div>
+      <h3>Toutes les générations</h3>
+      <p>Des étudiants qui lancent leur premier projet aux fondateurs avec des décennies d'expérience. Les meilleures conversations naissent de cette rencontre.</p>
+    </div>
+    <div class="expect-card">
+      <div class="expect-number">03</div>
+      <h3>Énergie hands-on</h3>
+      <p>Ici, on ne reste pas assis à écouter. Attendez-vous à participer, à être surpris, et à repartir avec quelque chose que vous n'aviez pas en arrivant.</p>
+    </div>
+    <div class="expect-card">
+      <div class="expect-number">04</div>
+      <h3>Bon lieu, bonnes gens</h3>
+      <p>Une soirée dans un loft magnifique, les verres qui coulent, des vraies conversations. Le genre de soirée où les choses commencent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section">
+  <div class="section-label">Qui sera là</div>
+  <h2 class="section-title">Réservé aux <em>fondateurs</em> ENSTA.</h2>
+  <div class="who-stats">
+    <div>
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Entrepreneurs — du premier projet à la série A et au-delà</div>
+    </div>
+    <div>
+      <div class="stat-number">ENSTA</div>
+      <div class="stat-label">Réseau alumni — sur invitation uniquement</div>
+    </div>
+    <div>
+      <div class="stat-number">30–50</div>
+      <div class="stat-label">Participants — petit comité, chaque personne compte</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Le lieu</div>
+  <h2 class="section-title">Le Décor à <em>l'Envers.</em></h2>
+  <div class="venue-layout">
+    <div class="venue-info">
+      <p class="venue-desc">Un loft d'artistes de 400m² à Bagnolet — hauts plafonds, lumière naturelle, jardin, et une énergie créative impossible à reproduire. Mi-industriel, mi-salon, absolument pas une salle de conf.</p>
+      <div class="venue-details">
+        <div class="venue-detail">
+          <span class="venue-detail-label">Adresse</span>
+          <span class="venue-detail-value">18 rue Édouard Vaillant, 93170 Bagnolet</span>
+        </div>
+        <div class="venue-detail">
+          <span class="venue-detail-label">Métro</span>
+          <span class="venue-detail-value">Robespierre — Ligne 9</span>
+        </div>
+        <div class="venue-detail">
+          <span class="venue-detail-label">Ambiance</span>
+          <span class="venue-detail-value">Loft d'artistes · Jardin · Piano · Hauts plafonds</span>
+        </div>
+      </div>
+    </div>
+    <div class="venue-map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2626.5!2d2.4163807!3d48.8567105!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e671554757464d%3A0x4edf8f117822be7a!2sDecor%20%C3%80%20L'envers!5e0!3m2!1sfr!2sfr!4v1" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="rsvp">
+  <h2 class="cta-title">Sur <em>invitation.</em></h2>
+  <p class="cta-subtitle">L'inscription se fait via le lien partagé aux alumni.</p>
+</section>
+
+
+<footer>ENSTA Founders Club · 5 mai 2026 · Le Décor à l'Envers, Bagnolet</footer>
+
+</body>
+</html>
